@@ -32,11 +32,40 @@ node server.js
 # Open http://localhost:3840
 ```
 
+### `metadata-enricher/`
+
+Enrich missing metadata using iTunes Search API:
+- Fills in missing genre, artist, album, date
+- Automatic backup before changes
+- Confidence-based matching
+- Dry-run mode for preview
+- Interactive review mode
+
+```bash
+cd metadata-enricher
+
+# Preview changes (dry run)
+python3 rhythmdb_enrich.py --dry-run
+
+# Apply high-confidence changes
+python3 rhythmdb_enrich.py --min-confidence 90
+
+# Interactive review
+python3 rhythmdb_enrich.py --review
+```
+
 ## Requirements
 
 - Rhythmbox 3.x
-- Python 3.8+ (for import tools)
+- Python 3.8+ (for import tools and metadata enricher)
 - Node.js 18+ (for ascii-remote)
+
+## Installation
+
+```bash
+git clone https://github.com/tdw419/rhythmbox-tools.git
+cd rhythmbox-tools
+```
 
 ## License
 
